@@ -19,8 +19,8 @@ local SoundService = game:GetService("SoundService")
 -- >>> EDIT THESE TWO LINES <<<
 -- Upload audio/sine440.wav and audio/warm_texture.wav to your own Creator Dashboard
 -- (Audio -> Upload), then paste the two asset IDs here. This is the ONLY place to edit.
-local SINE_ASSET = "rbxassetid://YOUR_SINE_440_ID"
-local NOISE_ASSET = "rbxassetid://YOUR_PINK_NOISE_ID"
+local SINE_ASSET = "rbxassetid://126913978630173"
+local NOISE_ASSET = "rbxassetid://123797978226011"
 
 -- Nominal values the converter calibrated its noise gains against (make_assets.py writes
 -- sine440.wav at peak 0.90 and warm_texture.wav at rms 0.2243). Runtime calibration measures
