@@ -51,6 +51,24 @@ Short version of what changed:
 If you see the console warning `[AdditiveSynth] asset IDs are still placeholders`,
 step 2 was skipped or the ID string is wrong.
 
+## Perfect mode — play the original file, not a model of it
+
+Roblox has no API that feeds PCM to the mixer; the only bit-faithful path is playing an
+uploaded audio asset. Roblox accepts audio assets under **7 minutes / 20 MB**
+(`all life long with kid.mp3` is 4:22, 6.3 MB).
+
+1. Creator Dashboard → **Audio** → Upload the original `.mp3` (or `.ogg`).
+2. Put its ID into `ReplicatedStorage/AdditiveSynth.luau`:
+   ```lua
+   local SONG_ASSET = "rbxassetid://<song asset id>"
+   ```
+3. Play. `AudioClient` plays the asset directly (one `AudioPlayer` → `AudioDeviceOutput`,
+   no synth, no EQ/comp/limiter) and `AudioServer` skips the stream download.
+   Set `SONG_ASSET = ""` to fall back to the additive synth.
+
+Note: Roblox auto-moderates audio uploads; a commercial track can be rejected as
+copyrighted. That risk is the only reason the synth path exists.
+
 ## Converting your own tracks
 
 ```bash

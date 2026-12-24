@@ -22,6 +22,13 @@ local SoundService = game:GetService("SoundService")
 local SINE_ASSET = "rbxassetid://126913978630173"
 local NOISE_ASSET = "rbxassetid://123797978226011"
 
+-- PERFECT MODE (optional): upload the original MP3 itself to Creator Dashboard -> Audio
+-- (4:22 is under Roblox's 7-minute / 20 MB audio limit) and paste its ID here as
+-- "rbxassetid://<id>". AudioClient then plays that asset directly through one AudioPlayer
+-- (no synthesis, no EQ/comp/limiter) and AudioServer skips downloading the stream.
+-- Leave "" to use the additive synth as before.
+local SONG_ASSET = ""
+
 -- Nominal values the converter calibrated its noise gains against (make_assets.py writes
 -- sine440.wav at peak 0.90 and warm_texture.wav at rms 0.2243). Runtime calibration measures
 -- the real assets and scales the buses by measured/nominal, so these are only fallbacks.
@@ -772,5 +779,7 @@ function AdditiveSynth.destroy(self: AdditiveSynth)
 	end
 	self._folder:Destroy()
 end
+
+AdditiveSynth.SONG_ASSET = SONG_ASSET
 
 return AdditiveSynth

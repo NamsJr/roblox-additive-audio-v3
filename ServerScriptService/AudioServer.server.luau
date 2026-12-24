@@ -18,6 +18,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local AUDIO_URL = "https://raw.githubusercontent.com/NamsJr/roblox-additive-audio-v3/main/audio/all_life_long.bin"
 local REMOTE_NAME = "PlayGlobalAudio"
 
+-- Direct mode: when AdditiveSynth.luau sets SONG_ASSET, AudioClient plays the uploaded song
+-- asset itself, so the whole stream fetch is skipped.
+local AdditiveSynth = require(ReplicatedStorage:WaitForChild("AdditiveSynth") :: ModuleScript)
+local SONG_ASSET = tostring((AdditiveSynth :: any).SONG_ASSET or "")
+local DIRECT_MODE = string.find(SONG_ASSET, "rbxassetid://", 1, true) ~= nil
+
 local HEADER_BYTES = 160
 local HEADER_MAGIC = "MRSA"
 local HEADER_VERSION = 3
@@ -183,14 +189,18 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	sessions[player] = nil
 end)
 
-task.spawn(function()
-	local ok, result = pcall(loadStream, AUDIO_URL)
-	if not ok then
-		warn("[AudioServer] " .. tostring(result))
-		return
-	end
-	stream = result :: Stream
-	for _, player in Players:GetPlayers() do
-		sendInit(player, result :: Stream)
-	end
-end)
+if DIRECT_MODE then
+	print("[AudioServer] direct song asset mode — stream fetch skipped (" .. SONG_ASSET .. ")")
+else
+	task.spawn(function()
+		local ok, result = pcall(loadStream, AUDIO_URL)
+		if not ok then
+			warn("[AudioServer] " .. tostring(result))
+			return
+		end
+		stream = result :: Stream
+		for _, player in Players:GetPlayers() do
+			sendInit(player, result :: Stream)
+		end
+	end)
+end

@@ -11,8 +11,57 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local SoundService = game:GetService("SoundService")
+
 local AdditiveSynth = require(ReplicatedStorage:WaitForChild("AdditiveSynth") :: ModuleScript)
 local remote = ReplicatedStorage:WaitForChild("PlayGlobalAudio") :: RemoteEvent
+
+-- Direct mode: when ReplicatedStorage/AdditiveSynth.luau sets SONG_ASSET to an uploaded
+-- audio asset ID, play that asset as-is through one AudioPlayer and never start the synth.
+local SONG_ASSET = (AdditiveSynth :: any).SONG_ASSET
+if type(SONG_ASSET) == "string" and string.find(SONG_ASSET, "rbxassetid://", 1, true) then
+	local folder = Instance.new("Folder")
+	folder.Name = "DirectSong"
+	folder.Parent = SoundService
+
+	local output = Instance.new("AudioDeviceOutput")
+	output.Name = "DirectSongOutput"
+	output.Parent = folder
+
+	local player = Instance.new("AudioPlayer")
+	player.Name = "DirectSong"
+	player.Asset = SONG_ASSET
+	player.Volume = 1
+	player.Looping = false
+	player.Parent = folder
+
+	local w = Instance.new("Wire")
+	w.SourceInstance = player
+	w.TargetInstance = output
+	w.Parent = folder
+
+	-- Play() issued before the asset finishes loading can be dropped; retry until it runs.
+	task.spawn(function()
+		for _ = 1, 1200 do
+			if player.IsPlaying then
+				return
+			end
+			if player.IsReady then
+				pcall(function()
+					player:Play()
+				end)
+			end
+			task.wait(0.05)
+		end
+		warn("[AudioClient] direct song asset never started: " .. SONG_ASSET)
+	end)
+
+	script.Destroying:Connect(function()
+		folder:Destroy()
+	end)
+
+	return
+end
 
 local PRELOAD_CHUNKS = 4       -- 4 x 0.5 s = 2 s buffered ahead of the playhead
 local HELLO_INTERVAL = 0.5     -- retry "hello" this often until init arrives
