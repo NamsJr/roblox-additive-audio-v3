@@ -10,7 +10,7 @@ Drop-in replacement for the four runtime files + two converter scripts in
 |---|-------|----------|--------|
 | 1 | Server connects `remote.OnServerEvent` **after** `HttpService:GetAsync` of the 7.7 MB `.bin` | `AudioServer.server.luau`: `loadAudio(AUDIO_URL)` runs before the listener connect, and `PlayerAdded` is wired after it too | Client's one-shot `FireServer("ready")` lands while nobody is listening (always in Studio Play Solo, often live) → **total silence**. Players already in the place never get `init`. |
 | 2 | Converter default `--voices 128` (stride 400) vs synth hardcoded `VOICES = 192` / `FRAME_BYTES = 592` | `mp3_to_rblx.py` `--voices` default 128; `AdditiveSynth.luau` constants 192/592; `.bin` has no header | Converting per the README produces a stream the player reads at the wrong stride → **garbled / noise**. `mthw.bin` in the data repo is 192 voices (7,742,768 = 13,079 × 592), so only that one file was ever usable. |
-| 3 | Noise/percussion bank is **~76 dB below** the sine bank | Calibrated against the shipped `pink_noise.wav` (rms 0.1655) through the same RBJ bandpasses: bank output rms median 0.0001 vs sine bank 0.335 | All drums/transients — 11.5% of the track's energy, `y_perc` rms 0.141 — are **inaudible**. `eval_audio.py`: MixCorr == SinCorr to 4 digits (noise adds nothing). |
+| 3 | Noise/percussion bank is **~76 dB below** the sine bank | Calibrated against the shipped `warm_texture.wav` (rms 0.1655) through the same RBJ bandpasses: bank output rms median 0.0001 vs sine bank 0.335 | All drums/transients — 11.5% of the track's energy, `y_perc` rms 0.141 — are **inaudible**. `eval_audio.py`: MixCorr == SinCorr to 4 digits (noise adds nothing). |
 | 4 | Shipped `sine440.wav` is peak **0.125** (~−18 dBFS) while `AdditiveSynth` treats the asset as unit-amplitude | Measured: sine rms 0.0884, peak 0.125 | Whole output **~18 dB quiet** before the master chain. Also both assets are repo-author IDs (`rbxassetid://125290196063877`, `…105789790269299`) — private audio you cannot load. |
 | 5 | Server blast-sends every 600-frame (355 KB) chunk with `SEND_WAIT = 0.05` | ~22 RemoteEvents, 7.7 MB in ~1.1 s; natural rate is 35.5 KB/s | Network queue saturation, late joiners never catch up → **gaps / drop-outs**. |
 | 6 | Attack alpha `math.clamp(dt * 65, 0, 1)` at 60 fps is `1.08 → 1.0` | `orig_synth.luau:403` | Instant volume jumps every frame → **clicks / zipper noise** in the additive bank. |
@@ -28,7 +28,7 @@ Drop-in replacement for the four runtime files + two converter scripts in
   pink asset in phase).
 - **`converter/make_assets.py`** — regenerates both loop assets at peak 0.90, exactly
   periodic (integer cycles → seamless looping): `sine440.wav` (rms 0.6364) and
-  `pink_noise.wav` (rms 0.2243, −3 dB/oct FFT synthesis). Upload these to your own
+  `warm_texture.wav` (rms 0.2243, −3 dB/oct FFT synthesis). Upload these to your own
   Creator Dashboard → Audio, then put their IDs in the two `rbxassetid://` constants.
 - **`ReplicatedStorage/AdditiveSynth.luau`** — parses the header; builds exactly the
   number of voice/noise players the stream needs; `AudioPlayer.Asset`; exponential
@@ -66,12 +66,12 @@ sits at −9 dBFS where the reference sits at −6..−8 (the repo's master comp
 makeup + limiter carries it the rest of the way).
 
 Reproduce:
-`python converter/eval_v3.py --mp3 mthw.mp3 --new audio/mthw.bin --old mthw.bin --new-pink audio/pink_noise.wav --old-pink pink_noise.wav`
+`python converter/eval_v3.py --mp3 mthw.mp3 --new audio/mthw.bin --old mthw.bin --new-pink audio/warm_texture.wav --old-pink warm_texture.wav`
 
 ## Install
 
 1. `python converter/make_assets.py --outdir audio`
-2. Upload `audio/sine440.wav` and `audio/pink_noise.wav` to your Creator Dashboard
+2. Upload `audio/sine440.wav` and `audio/warm_texture.wav` to your Creator Dashboard
    (Audio → Upload), copy the two asset IDs into `SINE_ID` / `NOISE_ID` in
    `AudioClient.client.luau` and `SINE_ASSET` / `NOISE_ASSET` in `AdditiveSynth.luau`.
 3. `python converter/mp3_to_rblx.py your.mp3 -o audio/your.bin` (default 192 voices;

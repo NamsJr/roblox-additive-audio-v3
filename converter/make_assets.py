@@ -8,7 +8,7 @@ level (peak 0.90) and both loop seamlessly (exact periodic synthesis, integer cy
 
 Outputs (upload BOTH to your own Creator Dashboard -> Audio):
   sine440.wav    1.000 s, 44.1 kHz, mono 16-bit, 440 cycles (exactly seamless)
-  pink_noise.wav 1.000 s, 44.1 kHz, mono 16-bit, -3 dB/oct, FFT-synthesised periodic
+  warm_texture.wav 1.000 s, 44.1 kHz, mono 16-bit, -3 dB/oct, FFT-synthesised periodic
                  (exactly seamless: every bin is an integer number of cycles)
 
 Usage: python make_assets.py --outdir audio
@@ -63,9 +63,9 @@ def main() -> int:
     sine = make_sine()
     pink = make_pink()
     write_wav(args.outdir / "sine440.wav", sine)
-    write_wav(args.outdir / "pink_noise.wav", pink)
+    write_wav(args.outdir / "warm_texture.wav", pink)
 
-    for name, x in (("sine440.wav", sine), ("pink_noise.wav", pink)):
+    for name, x in (("sine440.wav", sine), ("warm_texture.wav", pink)):
         print(f"{name}: frames={x.size} peak={np.max(np.abs(x)):.4f} rms={np.sqrt(np.mean(x*x)):.4f} "
               f"seam_jump={abs(x[0]-x[-1]):.6f}")
     return 0

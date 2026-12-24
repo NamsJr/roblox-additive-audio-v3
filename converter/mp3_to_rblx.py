@@ -8,7 +8,7 @@ Changes over the repo's v2 (see README-PATCH.md):
   * exact frame stride = voices*3 + noise_bands; v2 files (real mthw.bin = 192 voices,
     592 B/frame) still decode 1:1.
   * noise bands are now time-domain bandpass RMS envelopes, sqrt-companded, with gains
-    calibrated to the real output level of the shipped pink_noise.wav, so percussion is
+    calibrated to the real output level of the shipped warm_texture.wav, so percussion is
     audible instead of -76 dB below the sine bank.
   * default --voices 192 (matches README / synth).
 
@@ -58,7 +58,7 @@ NOISE_BANDS: tuple[tuple[float, float], ...] = (
     (2028, 3.0), (2699, 3.2), (3543, 3.2), (4589, 3.2),
     (5791, 3.4), (7070, 3.4), (8305, 3.4), (9434, 3.2),
 )
-# RMS of each band when the shipped audio/pink_noise.wav (peak 0.90, rms 0.2243) is
+# RMS of each band when the shipped audio/warm_texture.wav (peak 0.90, rms 0.2243) is
 # passed through an RBJ bandpass at (center, Q). Used to turn a desired band amplitude
 # into an AudioPlayer.Volume. Re-measure with make_assets.py if you change the noise asset.
 PINK_BAND_RMS: tuple[float, ...] = (

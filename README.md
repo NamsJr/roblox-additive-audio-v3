@@ -15,7 +15,7 @@ Short version of what changed:
   7.7 MB HTTP fetch; client retries `hello` until `init` arrives.
 - **no more gaps** — 0.5 s chunks pulled on demand with a 2 s lookahead instead of a
   7.7 MB blast of RemoteEvents.
-- **full-scale assets** — `audio/sine440.wav` (peak 0.90) and `audio/pink_noise.wav`
+- **full-scale assets** — `audio/sine440.wav` (peak 0.90) and `audio/warm_texture.wav`
   (seamless FFT pink noise, rms 0.2243), plus runtime calibration of whatever you upload.
 - **no zipper clicks** — exponential smoothing at the original rates instead of the
   `dt*65` clamp that hit 1.0 at 60 fps.
@@ -34,7 +34,7 @@ Short version of what changed:
 ## Install (5 minutes)
 
 1. **Upload the two waveform assets.** Creator Dashboard → **Audio** → Upload
-   `audio/sine440.wav` and `audio/pink_noise.wav`. Copy each asset's ID
+   `audio/sine440.wav` and `audio/warm_texture.wav`. Copy each asset's ID
    (the number in `rbxassetid://<id>`).
 2. **Paste the two IDs** into `ReplicatedStorage/AdditiveSynth.luau`:
    ```lua
@@ -68,7 +68,7 @@ correctly.
 ```bash
 python converter/make_assets.py --outdir audio
 python converter/eval_v3.py --mp3 mthw.mp3 --new audio/mthw.bin --old old_mthw.bin \
-    --new-pink audio/pink_noise.wav --old-pink old_pink_noise.wav
+    --new-pink audio/warm_texture.wav --old-pink old_warm_texture.wav
 ```
 
 ## Limits

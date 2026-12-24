@@ -2,9 +2,9 @@
 """Objective before/after check for the fixed stream, simulating what the player actually outputs.
 
 before = repo's mthw.bin (160-byte-less v2) + repo's AdditiveSynth constants
-         (sine asset peak 0.125, noise gains 0.035..0.070, old pink_noise.wav rms 0.1655)
+         (sine asset peak 0.125, noise gains 0.035..0.070, old warm_texture.wav rms 0.1655)
 after  = fixed mthw.bin (v3 header) + fixed AdditiveSynth constants
-         (sine asset peak 0.900, header noise gains, new pink_noise.wav rms 0.2243)
+         (sine asset peak 0.900, header noise gains, new warm_texture.wav rms 0.2243)
 
 The master chain (EQ / Compressor / Limiter) is not modelled; numbers are pre-master.
 """

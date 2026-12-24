@@ -17,13 +17,13 @@ local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 
 -- >>> EDIT THESE TWO LINES <<<
--- Upload audio/sine440.wav and audio/pink_noise.wav to your own Creator Dashboard
+-- Upload audio/sine440.wav and audio/warm_texture.wav to your own Creator Dashboard
 -- (Audio -> Upload), then paste the two asset IDs here. This is the ONLY place to edit.
 local SINE_ASSET = "rbxassetid://YOUR_SINE_440_ID"
 local NOISE_ASSET = "rbxassetid://YOUR_PINK_NOISE_ID"
 
 -- Nominal values the converter calibrated its noise gains against (make_assets.py writes
--- sine440.wav at peak 0.90 and pink_noise.wav at rms 0.2243). Runtime calibration measures
+-- sine440.wav at peak 0.90 and warm_texture.wav at rms 0.2243). Runtime calibration measures
 -- the real assets and scales the buses by measured/nominal, so these are only fallbacks.
 local SINE_PEAK_NOMINAL = 0.90
 local PINK_RMS_NOMINAL = 0.2243
@@ -221,7 +221,7 @@ function AdditiveSynth.new(options: SynthOptions?): AdditiveSynth
 	if string.find(sineAsset, "YOUR_", 1, true) or string.find(noiseAsset, "YOUR_", 1, true) then
 		warn(
 			"[AdditiveSynth] asset IDs are still placeholders — upload audio/sine440.wav and "
-				.. "audio/pink_noise.wav to your Creator Dashboard and set SINE_ASSET / NOISE_ASSET"
+				.. "audio/warm_texture.wav to your Creator Dashboard and set SINE_ASSET / NOISE_ASSET"
 		)
 	end
 	local masterVolume = opts.masterVolume or 1.0
