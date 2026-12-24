@@ -15,7 +15,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local AUDIO_URL = "https://raw.githubusercontent.com/NamsJr/roblox-additive-audio-v3/main/audio/mthw.bin"
+local AUDIO_URL = "https://raw.githubusercontent.com/NamsJr/roblox-additive-audio-v3/main/audio/all_life_long.bin"
 local REMOTE_NAME = "PlayGlobalAudio"
 
 local HEADER_BYTES = 160
