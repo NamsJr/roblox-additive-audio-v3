@@ -27,7 +27,7 @@ local NOISE_ASSET = "rbxassetid://123797978226011"
 -- "rbxassetid://<id>". AudioClient then plays that asset directly through one AudioPlayer
 -- (no synthesis, no EQ/comp/limiter) and AudioServer skips downloading the stream.
 -- Leave "" to use the additive synth as before.
-local SONG_ASSET = ""
+local SONG_ASSET = "rbxassetid://138098052909176"
 
 -- Nominal values the converter calibrated its noise gains against (make_assets.py writes
 -- sine440.wav at peak 0.90 and warm_texture.wav at rms 0.2243). Runtime calibration measures
